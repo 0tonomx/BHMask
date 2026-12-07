@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/helmet.webp" alt="BHMask helmet logo" width="180">
+<img src="web/helmet-logo.png" alt="BHMask helmet logo" width="180">
 
 # BHMask
 
