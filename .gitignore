@@ -1,0 +1,10 @@
+﻿
+# Local BHMask data
+.venv/
+__pycache__/
+*.pyc
+*.bhmap
+*.zip
+masked-run*/
+.env
+.env.*

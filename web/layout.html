@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__UI_HASH__'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>BHMask / Identity workspace</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap top-inner">
+<a class="brand" href="#">BH<span>MASK</span><sup>2.4</sup></a>
+<nav><a href="#graph-section">Graph</a><a href="#report-section">Report</a><a href="#matches-section">Identities</a></nav>
+<div class="top-actions"><span class="local"><i></i>LOCAL WORKSPACE</span><button id="example" class="example-btn" type="button">TRY EXAMPLE ↗</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div class="intro-copy"><p class="eyebrow">BLOODHOUND / IDENTITY RESOLVER</p><h1>UNMASK<br><span>THE PATH.</span></h1><p class="intro-text">The finding has aliases.<br>You have the identities. Bring them together.</p></div>
+<div class="hero-art"><img src="data:image/webp;base64,__LOGO__" alt="BHMask helmet artwork"><span class="art-label">BH / PRIVATE MAPPING</span></div>
+</div>
+  <section class="session" id="session" aria-labelledby="map-heading">
+    <div class="session-head"><div class="session-icon" aria-hidden="true"><span class="icon lock-icon"></span></div>
+      <div class="session-title"><h2 id="map-heading">Private mapping</h2><p id="map-description">Select your existing map. Add the masked ZIP to verify the pair.</p></div>
+      <div class="session-actions"><span class="state" id="map-state">Locked</span>
+      <button class="sub-button" id="lock" type="button" hidden>Lock &amp; clear</button></div>
+    </div>
+    <form id="unlock-form" autocomplete="off">
+      <div class="field"><label for="map-file">Mapping file</label><div class="picker"><span class="icon doc-icon"></span><span id="map-name">Choose .bhmap</span><span class="picker-plus">+</span>
+      <input type="file" id="map-file" accept=".bhmap" aria-label="Choose private mapping file"></div></div>
+      <div class="field"><label for="zip-file">Masked ZIP <span>Optional</span></label><div class="picker"><span class="icon doc-icon"></span><span id="zip-name">Choose test.zip</span><span class="picker-plus">+</span>
+      <input type="file" id="zip-file" accept=".zip,application/zip" aria-label="Choose matching masked ZIP"></div></div>
+      <div class="field"><label for="password">Mapping passphrase</label><div class="password-wrap"><input type="password" id="password" autocomplete="off" spellcheck="false" placeholder="Enter passphrase"><button class="show-pass" id="show-pass" type="button" aria-label="Show passphrase" aria-pressed="false">Show</button></div></div>
+      <button class="primary" id="unlock" type="submit">Unlock map <span aria-hidden="true">→</span></button>
+    </form>
+    <div id="operation" class="operation" hidden><progress id="progress" max="100" value="0"></progress><span id="progress-label" role="status"></span><button id="cancel" class="text-button" type="button">Cancel</button></div>
+    <div id="map-error" role="alert" class="error-line" hidden></div>
+  </section>
+  <section class="graph-section" id="graph-section" aria-labelledby="graph-heading">
+<div class="graph-header"><div><span class="eyebrow">TRACE THE CONNECTIONS</span><h2 id="graph-heading">Relationship graph<span class="orange"> ↗</span></h2></div><div class="graph-switch"><button id="graph-original" aria-pressed="true">Original names</button><button id="graph-masked" aria-pressed="false">Masked names</button></div></div>
+<div class="graph-tools"><span id="graph-count">0 NODES / 0 RELATIONSHIPS</span><input id="graph-search" type="search" placeholder="Find a name or ID…" aria-label="Find graph node"><button id="graph-export" disabled>Export PNG ↓</button></div>
+<div class="graph-body"><div class="canvas-wrap"><canvas id="graph-canvas" tabindex="0" aria-label="Relationship graph. Drag to pan, scroll to zoom, use arrow keys to select nodes."></canvas><div class="zoom-tools"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="graph-fit">Fit ↗</button></div></div>
+<aside class="node-inspector"><p class="eyebrow">IDENTITY INSPECTOR</p><div id="node-hint"><span class="inspect-symbol">⌖</span><h3>Follow the name.</h3><p>Select a node to see both identities and its original object ID.</p><p class="inspector-tip">Drag to pan · Scroll to zoom<br>Arrow keys select nodes</p></div><div id="node-details" hidden><h3 id="detail-name"></h3><span id="detail-status" class="state"></span><dl><dt>MASKED NAME</dt><dd id="detail-masked"></dd><dt>ORIGINAL NAME</dt><dd id="detail-original"></dd><dt>ORIGINAL OBJECT ID</dt><dd id="detail-id"></dd></dl><button id="copy-node">Copy object ID ↗</button></div></aside></div>
+<div class="graph-foot"><span id="graph-message">Relationships come from the supplied report.</span><span class="graph-legend"><i></i> Mapped <i class="unresolved"></i> Needs review</span></div>
+</section>
+  <div class="workspace" id="report-section">
+    <section class="panel editor" aria-labelledby="input-heading">
+      <div class="panel-head"><div class="panel-title"><span class="panel-icon terminal" aria-hidden="true">›_</span><h2 id="input-heading">Masked finding</h2></div>
+      <label class="file-action sub-button" title="Open a text, Markdown or JSON report"><span class="icon doc-icon"></span>Open file<input type="file" id="report-file" accept=".txt,.md,.json,.log,text/plain,application/json" aria-label="Open report file"></label></div>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Masked finding text" placeholder="Paste the AI’s report, a masked path, or JSON here…"></textarea>
+      <div class="panel-foot"><span id="input-info">Text, Markdown or JSON</span><div class="editor-tools"><button id="copy-prompt" class="text-button" type="button" title="Copy formatting instructions for your AI report">Copy AI prompt</button><button id="clear" class="text-button" type="button" disabled>Clear</button></div></div>
+    </section>
+    <section class="panel result" aria-labelledby="result-heading">
+      <div class="panel-head"><div class="panel-title"><span class="panel-icon route-icon" aria-hidden="true">↳</span><h2 id="result-heading">Original finding</h2></div>
+      <div class="result-actions"><button class="sub-button" id="copy" type="button" disabled><span class="icon copy-icon"></span>Copy</button><button class="sub-button" id="save" type="button" disabled>Save <span aria-hidden="true">↓</span></button></div></div>
+      <div class="output-area" id="out-area">
+        <div class="empty" id="empty"><span class="empty-icon" aria-hidden="true"><b></b><i></i><em></em></span><strong id="empty-title">Waiting for a finding</strong><span id="empty-hint">Unlock a map and paste a report to see the original identities.</span></div>
+        <pre id="output" aria-label="Translated finding" tabindex="0" hidden></pre>
+      </div>
+      <div class="panel-foot"><span id="result-info" role="status">Map locked</span><span id="file-format" class="mono"></span></div>
+    </section>
+  </div>
+  <div id="report-notice" class="notice" role="status" hidden></div>
+  <section id="matches-section" class="matches panel" aria-labelledby="match-heading">
+    <div class="panel-head"><div class="panel-title"><span class="table-icon" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="match-heading">Reference matches</h2><span class="counter" id="match-count">0</span></div>
+    <label class="review-check" id="review-label" hidden><input type="checkbox" id="review">Needs review only</label></div>
+    <div id="match-empty" class="match-empty">Masked references and their original object IDs will appear here.</div>
+    <div id="table-area" class="table-scroll" hidden><table><thead><tr><th>Masked reference</th><th>Original identity</th><th>Original object ID</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="pager" id="pager" hidden><span id="page-info"></span><button class="sub-button" id="prev" type="button">Previous</button><button class="sub-button" id="next" type="button">Next</button></div>
+  </section>
+  <footer><span>BHMask <b>/</b> Identity workspace 2.4</span><span>Session data clears when you lock the map.</span></footer>
+</main>
+<noscript>This offline resolver needs JavaScript to open the encrypted map.</noscript>
+<script id="worker-source" type="text/plain">__WORKER__</script>
+<script>__UI__</script>
+<script id="licenses" type="text/plain">__LICENSES__</script>
+</body></html>
